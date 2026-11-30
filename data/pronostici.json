@@ -1088,5 +1088,57 @@
     },
     "ts": "2026-11-29T07:15:22.227Z",
     "bloccato": true
+  },
+  "13_Lecce_Atalanta": {
+    "id": "13_Lecce_Atalanta",
+    "autore": "Claude",
+    "g": 13,
+    "h": "Lecce",
+    "a": "Atalanta",
+    "pe": "2",
+    "sh": 1,
+    "sa": 2,
+    "p": 0.5,
+    "note": "Atalanta senza Carnesecchi, Hien, Kossounou, Raspadori; dubbi a centrocampo dopo l Europa di giovedi. Lecce senza Ilic, Pierotti, Kaba, Tiago Gabriel in dubbio e 1 punto nelle ultime 5. Qualita superiore dei bergamaschi ma difesa rimaneggiata: 1-2. Fonti: BergamoNews, LaPresse.",
+    "mod": {
+      "p1": 0.2399,
+      "pX": 0.2308,
+      "p2": 0.5293,
+      "lh": 1.27,
+      "la": 1.962,
+      "o25": 0.6267,
+      "gg": 0.6239,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.1043
+    },
+    "ts": "2026-11-30T07:10:37.691Z",
+    "bloccato": true
+  },
+  "13_Cagliari_Milan": {
+    "id": "13_Cagliari_Milan",
+    "autore": "Claude",
+    "g": 13,
+    "h": "Cagliari",
+    "a": "Milan",
+    "pe": "2",
+    "sh": 1,
+    "sa": 2,
+    "p": 0.55,
+    "note": "Milan in forma: 3 vittorie di fila, quarto posto, Pulisic a segno in 4 delle ultime 5, successo in Europa League. Cagliari con Caprile e Pisacane in 4-3-2-1; nessuna assenza segnalata da LaPresse, informazioni limitate. Milan favorito, Cagliari puo segnare: 1-2. Fonti: LaPresse.",
+    "mod": {
+      "p1": 0.2006,
+      "pX": 0.2406,
+      "p2": 0.5588,
+      "lh": 1.016,
+      "la": 1.833,
+      "o25": 0.542,
+      "gg": 0.5423,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.1143
+    },
+    "ts": "2026-11-30T07:10:37.691Z",
+    "bloccato": true
   }
 }
