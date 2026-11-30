@@ -330,7 +330,7 @@ tr.pos td:first-child { border-left: 3px solid var(--accent); }
 
 
 <script type="module">
-let MU = Math.log(1.20), HOME = 0.20;
+let MU = Math.log(1.20), HOME = 0.20, HOME_EXTRA = 0.15; // HOME_EXTRA: correzione del 30/11/2026 (il modello sottostimava le vittorie in casa)
 const RHO = -0.06, MAXG = 9;
 
 // a = fattore d'attacco, d = fattore di debolezza difensiva (piu basso = difesa migliore). Valori iniziali stimati.
@@ -401,7 +401,7 @@ function setLeague(results) {
   let sh = 0, sa = 0;
   results.forEach(r => { sh += r.gh; sa += r.ga; });
   const n = results.length, H = (sh + W * H0) / (n + W), A = (sa + W * A0) / (n + W);
-  MU = Math.log(A); HOME = Math.log(H / A);
+  MU = Math.log(A); HOME = Math.log(H / A) + HOME_EXTRA;
   return { H, A };
 }
 
