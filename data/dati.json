@@ -1,7 +1,7 @@
 {
-"aggiornato": "2026-11-10",
+"aggiornato": "2026-11-30",
 "fonte": "pianetafanta.it e tuttomercatoweb.com",
-"giornata_in_corso": 12,
+"giornata_in_corso": 13,
 "risultati": [
 [
 1,
@@ -772,117 +772,135 @@
 2,
 2,
 "Juventus"
-]
 ],
-"calendario": [
 [
 12,
 "Como",
-"Cagliari",
-"Sab 21 nov, 15:00"
+2,
+0,
+"Cagliari"
 ],
 [
 12,
 "Lazio",
-"Lecce",
-"Sab 21 nov, 15:00"
+3,
+0,
+"Lecce"
 ],
 [
 12,
 "Parma",
-"Roma",
-"Sab 21 nov, 18:00"
+1,
+5,
+"Roma"
 ],
 [
 12,
 "Napoli",
-"Torino",
-"Sab 21 nov, 20:45"
+1,
+0,
+"Torino"
 ],
 [
 12,
 "Juventus",
-"Venezia",
-"Dom 22 nov, 12:30"
+4,
+0,
+"Venezia"
 ],
 [
 12,
 "Bologna",
-"Udinese",
-"Dom 22 nov, 15:00"
+1,
+1,
+"Udinese"
 ],
 [
 12,
 "Sassuolo",
-"Genoa",
-"Dom 22 nov, 15:00"
+0,
+2,
+"Genoa"
 ],
 [
 12,
 "Milan",
-"Frosinone",
-"Dom 22 nov, 18:00"
+5,
+1,
+"Frosinone"
 ],
 [
 12,
 "Atalanta",
-"Inter",
-"Dom 22 nov, 20:45"
+4,
+4,
+"Inter"
 ],
 [
 12,
 "Monza",
-"Fiorentina",
-"Lun 23 nov, 20:45"
+3,
+0,
+"Fiorentina"
 ],
 [
 13,
 "Venezia",
-"Bologna",
-"Ven 27 nov, 20:45"
+0,
+0,
+"Bologna"
 ],
 [
 13,
 "Frosinone",
-"Parma",
-"Sab 28 nov, 15:00"
+3,
+0,
+"Parma"
 ],
 [
 13,
 "Torino",
-"Lazio",
-"Sab 28 nov, 18:00"
+1,
+2,
+"Lazio"
 ],
 [
 13,
 "Inter",
-"Genoa",
-"Sab 28 nov, 20:45"
+4,
+0,
+"Genoa"
 ],
 [
 13,
 "Udinese",
-"Fiorentina",
-"Dom 29 nov, 12:30"
+1,
+0,
+"Fiorentina"
 ],
 [
 13,
 "Sassuolo",
-"Napoli",
-"Dom 29 nov, 15:00"
+0,
+0,
+"Napoli"
 ],
 [
 13,
 "Roma",
-"Monza",
-"Dom 29 nov, 18:00"
+4,
+0,
+"Monza"
 ],
 [
 13,
 "Como",
-"Juventus",
-"Dom 29 nov, 20:45"
+3,
+0,
+"Juventus"
+]
 ],
+"calendario": [
 [
 13,
 "Lecce",
@@ -894,6 +912,66 @@
 "Cagliari",
 "Milan",
 "Lun 30 nov, 20:45"
+],
+[
+14,
+"Bologna",
+"Roma",
+"Ven 4 dic, 20:45"
+],
+[
+14,
+"Monza",
+"Como",
+"Sab 5 dic, 15:00"
+],
+[
+14,
+"Frosinone",
+"Inter",
+"Sab 5 dic, 18:00"
+],
+[
+14,
+"Napoli",
+"Lecce",
+"Sab 5 dic, 20:45"
+],
+[
+14,
+"Genoa",
+"Torino",
+"Dom 6 dic, 12:30"
+],
+[
+14,
+"Lazio",
+"Atalanta",
+"Dom 6 dic, 15:00"
+],
+[
+14,
+"Juventus",
+"Udinese",
+"Dom 6 dic, 18:00"
+],
+[
+14,
+"Milan",
+"Parma",
+"Dom 6 dic, 20:45"
+],
+[
+14,
+"Venezia",
+"Sassuolo",
+"Lun 7 dic, 18:30"
+],
+[
+14,
+"Fiorentina",
+"Cagliari",
+"Lun 7 dic, 20:45"
 ]
 ]
 }
