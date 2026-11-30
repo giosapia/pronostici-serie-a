@@ -138,6 +138,7 @@ tr.pos td:first-child { border-left: 3px solid var(--accent); }
     <h1>Pronostici Serie A</h1>
     <p class="sub">Modello di Poisson con correzione di Dixon-Coles. Stima gol attesi, esito, Under/Over e Gol/NoGol, poi li confronta con le quote del bookmaker per segnalare dove la probabilità stimata supera quella implicita.</p>
     <p class="note" id="stato" style="margin:6px 0 0"></p>
+    <p class="note small" id="ctrl" style="margin:2px 0 0"></p>
     
   </header>
 
@@ -458,6 +459,7 @@ const DATA = await getJ('data/dati.json');
 const FEEDJ = await getJ('data/quote.json');
 const PRONJ = await getJ('data/pronostici.json');
 const STORJ = (await getJ('data/storico-quote.json')) || {};
+const STATJ = await getJ('data/stato-aggiornamento.json');
 if (!DATA) { document.body.innerHTML = '<p style="padding:24px;font-family:sans-serif">Impossibile caricare data/dati.json.</p>'; throw new Error('no data'); }
 const played = DATA.risultati.map(r => ({ g: r[0], h: ix(r[1]), gh: r[2], ga: r[3], a: ix(r[4]) })).filter(r => r.h >= 0 && r.a >= 0);
 const fixtures = DATA.calendario.map(f => ({ g: f[0], h: ix(f[1]), a: ix(f[2]), when: f[3] })).filter(f => f.h >= 0 && f.a >= 0);
@@ -1098,6 +1100,7 @@ function recompute() { refit(); save(); renderStato(); renderMatch(); renderCal(
 load(); loadQ(); loadReg(); fillSelects();
 $('selG').innerHTML = Array.from({ length: NGIOR }, (_, i) => `<option value="${i + 1}">${i + 1}ª giornata</option>`).join('');
 $('selG').value = CUR;
+if (STATJ && STATJ.controllato) { try { $('ctrl').textContent = 'Ultimo controllo automatico dei risultati: ' + new Date(STATJ.controllato).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' }) + (STATJ.esito ? ' · ' + STATJ.esito : ''); } catch (e) {} }
 refit(); loadInputs(); renderStato(); renderMatch(); renderCal(); renderTable(); renderOps(); renderTeams(); renderSlip(); renderReg(); initDb();
 </script>
 
