@@ -1,7 +1,7 @@
 {
-"aggiornato": "2026-11-30",
+"aggiornato": "2026-12-01",
 "fonte": "pianetafanta.it e tuttomercatoweb.com",
-"giornata_in_corso": 13,
+"giornata_in_corso": 14,
 "risultati": [
 [
 1,
@@ -898,21 +898,23 @@
 3,
 0,
 "Juventus"
-]
 ],
-"calendario": [
 [
 13,
 "Lecce",
-"Atalanta",
-"Lun 30 nov, 18:30"
+1,
+2,
+"Atalanta"
 ],
 [
 13,
 "Cagliari",
-"Milan",
-"Lun 30 nov, 20:45"
+0,
+1,
+"Milan"
+]
 ],
+"calendario": [
 [
 14,
 "Bologna",
@@ -972,6 +974,66 @@
 "Fiorentina",
 "Cagliari",
 "Lun 7 dic, 20:45"
+],
+[
+15,
+"Udinese",
+"Frosinone",
+"Ven 11 dic, 20:45"
+],
+[
+15,
+"Cagliari",
+"Venezia",
+"Sab 12 dic, 15:00"
+],
+[
+15,
+"Lecce",
+"Sassuolo",
+"Sab 12 dic, 18:00"
+],
+[
+15,
+"Como",
+"Bologna",
+"Sab 12 dic, 20:45"
+],
+[
+15,
+"Lazio",
+"Roma",
+"Dom 13 dic, 12:30"
+],
+[
+15,
+"Inter",
+"Torino",
+"Dom 13 dic, 15:00"
+],
+[
+15,
+"Parma",
+"Fiorentina",
+"Dom 13 dic, 18:00"
+],
+[
+15,
+"Napoli",
+"Milan",
+"Dom 13 dic, 20:45"
+],
+[
+15,
+"Atalanta",
+"Genoa",
+"Lun 14 dic, 18:30"
+],
+[
+15,
+"Juventus",
+"Monza",
+"Lun 14 dic, 20:45"
 ]
 ]
 }
