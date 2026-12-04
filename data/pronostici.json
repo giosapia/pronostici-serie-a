@@ -1140,5 +1140,43 @@
     },
     "ts": "2026-11-30T07:10:37.691Z",
     "bloccato": true
+  },
+  "14_Bologna_Roma": {
+    "id": "14_Bologna_Roma",
+    "autore": "Claude",
+    "g": 14,
+    "h": "Bologna",
+    "a": "Roma",
+    "pe": "2",
+    "sh": 1,
+    "sa": 2,
+    "p": 0.44,
+    "note": "Modello 50% Roma, 27% Bologna. Roma con 5 vittorie di fila ma Kone fuori per influenza, Malen non al 100%; Bologna imbattuto da 6 turni, Miranda recupera, De Silvestri e Happonen a parte. Formazioni non ufficiali: fiducia contenuta. Fonte: Pazzi di Fanta (1 dic).",
+    "mod": {
+      "p1": 0.2658,
+      "pX": 0.2384,
+      "p2": 0.4959,
+      "lh": 1.32,
+      "la": 1.863,
+      "o25": 0.6166,
+      "gg": 0.6252,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.1081
+    },
+    "mod0": {
+      "p1": 0.2176,
+      "pX": 0.2286,
+      "p2": 0.5538,
+      "lh": 1.181,
+      "la": 1.983,
+      "o25": 0.6124,
+      "gg": 0.6035,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.1049
+    },
+    "ts": "2026-12-04T07:09:05.166Z",
+    "bloccato": true
   }
 }
