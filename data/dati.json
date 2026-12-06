@@ -1,6 +1,6 @@
 {
-"aggiornato": "2026-12-05",
-"fonte": "sport.sky.it, goal.com, fanpage.it, vavel.it, football-italia.net",
+"aggiornato": "2026-12-06",
+"fonte": "pianetafanta.it, lazionews24.com, sport.sky.it, ansa.it, virgilio.it, fantamaster.it",
 "giornata_in_corso": 14,
 "risultati": [
 [
@@ -919,27 +919,30 @@
 1,
 0,
 "Roma"
-]
 ],
-"calendario": [
 [
 14,
 "Monza",
-"Como",
-"Sab 5 dic, 15:00"
+2,
+0,
+"Como"
 ],
 [
 14,
 "Frosinone",
-"Inter",
-"Sab 5 dic, 18:00"
+4,
+4,
+"Inter"
 ],
 [
 14,
 "Napoli",
-"Lecce",
-"Sab 5 dic, 20:45"
+0,
+1,
+"Lecce"
+]
 ],
+"calendario": [
 [
 14,
 "Genoa",
