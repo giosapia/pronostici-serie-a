@@ -1406,5 +1406,81 @@
     },
     "ts": "2026-12-06T11:37:40.006Z",
     "bloccato": true
+  },
+  "14_Venezia_Sassuolo": {
+    "id": "14_Venezia_Sassuolo",
+    "autore": "Claude",
+    "g": 14,
+    "h": "Venezia",
+    "a": "Sassuolo",
+    "pe": "1",
+    "sh": 2,
+    "sa": 1,
+    "p": 0.38,
+    "note": "Partita equilibrata (modello 40% casa, 34% trasferta). Nessuna assenza pesante segnalata (FantaMaster); dubbi su Yeboah (Venezia) e Bakola/Esposito (Sassuolo). Casa leggermente avanti, fiducia bassa.",
+    "mod": {
+      "p1": 0.3954,
+      "pX": 0.264,
+      "p2": 0.3406,
+      "lh": 1.484,
+      "la": 1.363,
+      "o25": 0.5416,
+      "gg": 0.5824,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.1244
+    },
+    "mod0": {
+      "p1": 0.3429,
+      "pX": 0.2684,
+      "p2": 0.3888,
+      "lh": 1.335,
+      "la": 1.436,
+      "o25": 0.5236,
+      "gg": 0.5687,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.1272
+    },
+    "ts": "2026-12-07T07:09:02.016Z",
+    "bloccato": true
+  },
+  "14_Fiorentina_Cagliari": {
+    "id": "14_Fiorentina_Cagliari",
+    "autore": "Claude",
+    "g": 14,
+    "h": "Fiorentina",
+    "a": "Cagliari",
+    "pe": "1",
+    "sh": 2,
+    "sa": 1,
+    "p": 0.47,
+    "note": "Modello 49% Fiorentina. Cagliari senza Mina (infortunato), dubbi De Gea in porta viola e Oulai/Goncalves a centrocampo; Mastantuono e Njie pronti. Fonte: FantaMaster, Fiorentina favorita ma non netta.",
+    "mod": {
+      "p1": 0.4871,
+      "pX": 0.2571,
+      "p2": 0.2558,
+      "lh": 1.659,
+      "la": 1.143,
+      "o25": 0.5309,
+      "gg": 0.5583,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.122
+    },
+    "mod0": {
+      "p1": 0.4315,
+      "pX": 0.27,
+      "p2": 0.2985,
+      "lh": 1.491,
+      "la": 1.202,
+      "o25": 0.5048,
+      "gg": 0.5493,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.1286
+    },
+    "ts": "2026-12-07T07:09:02.016Z",
+    "bloccato": true
   }
 }
