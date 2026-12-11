@@ -1482,5 +1482,43 @@
     },
     "ts": "2026-12-07T07:09:02.016Z",
     "bloccato": true
+  },
+  "15_Udinese_Frosinone": {
+    "id": "15_Udinese_Frosinone",
+    "autore": "Claude",
+    "g": 15,
+    "h": "Udinese",
+    "a": "Frosinone",
+    "pe": "1",
+    "sh": 2,
+    "sa": 1,
+    "p": 0.42,
+    "note": "Udinese senza Davis (Zaniolo falso nove), per il resto formazioni probabili piene; Frosinone 4-2-3-1 senza assenze note, formazioni non ufficiali. Modello: casa 41%, trasferta 36%, partita aperta. Fonti: FantaMaster, Tuttosport.",
+    "mod": {
+      "p1": 0.406,
+      "pX": 0.2315,
+      "p2": 0.3626,
+      "lh": 1.83,
+      "la": 1.724,
+      "o25": 0.689,
+      "gg": 0.6953,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.0957
+    },
+    "mod0": {
+      "p1": 0.3436,
+      "pX": 0.2336,
+      "p2": 0.4228,
+      "lh": 1.644,
+      "la": 1.837,
+      "o25": 0.6757,
+      "gg": 0.6839,
+      "tx": 1,
+      "ty": 1,
+      "tp": 0.0985
+    },
+    "ts": "2026-12-11T07:09:12.872Z",
+    "bloccato": true
   }
 }
