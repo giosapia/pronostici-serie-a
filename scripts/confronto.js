@@ -25,6 +25,9 @@ for (const d of Object.values(pr)) {
     add(tot, nome, pick === es, p, es); add(perG[d.g] ??= {}, nome, pick === es, p, es);
   }
 }
+const sm = t => ({ n: t.n, ok: t.ok, logloss: +(t.ll / t.n).toFixed(3), brier: +(t.br / t.n).toFixed(3) });
+const mapo = o => Object.fromEntries(Object.entries(o).map(([k, t]) => [k, sm(t)]));
+fs.writeFileSync('data/confronto.json', JSON.stringify({ aggiornato: new Date().toISOString(), totale: mapo(tot), giornate: Object.fromEntries(Object.entries(perG).map(([g, o]) => [g, mapo(o)])) }, null, 1) + '\n');
 const f = t => `${t.ok}/${t.n} (${(100 * t.ok / t.n).toFixed(0)}%)  log-loss ${(t.ll / t.n).toFixed(3)}  Brier ${(t.br / t.n).toFixed(3)}`;
 console.log('TOTALE (solo partite con quote storiche)');
 for (const k in tot) console.log(' ', k.padEnd(10), f(tot[k]));

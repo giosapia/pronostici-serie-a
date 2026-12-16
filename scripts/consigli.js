@@ -1,13 +1,13 @@
-// Uso: node scripts/consigli.js [bankroll_euro=100]
+// Uso: node scripts/consigli.js [bankroll_euro=500]
 // Per le partite con quote e pronostico: mostra l'operatore con la quota migliore e una puntata consigliata.
 // ATTENZIONE: non piazza scommesse. Prudenza: probabilità = 50% modello/Claude + 50% mercato,
 // puntata = 1/4 Kelly con tetto al 2% del bankroll, solo se il vantaggio stimato è >= 5%.
 // Mercati con quote disponibili: 1X2 e Over/Under 2.5 (i punteggi esatti non sono nei dati).
 const fs = require('fs');
 const L = f => JSON.parse(fs.readFileSync('data/' + f, 'utf8'));
-const bank = +process.argv[2] || 100, qd = L('quote.json'), pr = Object.values(L('pronostici.json'));
+const bank = +process.argv[2] || 500, qd = L('quote.json'), pr = Object.values(L('pronostici.json'));
 const ora = Date.now();
-let tr = 0;
+let tr = 0; const out = [];
 for (const m of qd.partite) {
   if (new Date(m.inizio) <= ora) continue;
   const d = pr.find(x => x.h === m.casa && x.a === m.trasf && x.pe && x.mod); if (!d) continue;
@@ -26,7 +26,8 @@ for (const m of qd.partite) {
   }
   const when = new Date(m.inizio).toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
   if (top.edge >= 0.05 && top.stake >= 1) {
-    tr++; console.log(`${m.casa}-${m.trasf} (${when}): punta ${top.stake.toFixed(0)} € su ${top.nome} da ${top.op} a quota ${top.q} (prob. ${(top.p * 100).toFixed(0)}%, vantaggio stimato ${(top.edge * 100).toFixed(0)}%)`);
+    tr++; out.push({ partita: `${m.casa}-${m.trasf}`, inizio: m.inizio, mercato: top.nome, operatore: top.op, quota: top.q, puntata: Math.round(top.stake), prob: +top.p.toFixed(3), vantaggio: +top.edge.toFixed(3) }); console.log(`${m.casa}-${m.trasf} (${when}): punta ${top.stake.toFixed(0)} € su ${top.nome} da ${top.op} a quota ${top.q} (prob. ${(top.p * 100).toFixed(0)}%, vantaggio stimato ${(top.edge * 100).toFixed(0)}%)`);
   } else console.log(`${m.casa}-${m.trasf} (${when}): nessuna puntata consigliata (miglior vantaggio ${(top.edge * 100).toFixed(1)}%: ${top.nome} da ${top.op} a ${top.q})`);
 }
+fs.writeFileSync('data/consigli.json', JSON.stringify({ aggiornato: new Date().toISOString(), bankroll: bank, consigli: out }, null, 1) + '\n');
 console.log(`\nBankroll ${bank} €. Puntate consigliate: ${tr}.`);

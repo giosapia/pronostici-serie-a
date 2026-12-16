@@ -1,0 +1,105 @@
+{
+ "aggiornato": "2026-12-16T18:53:59.574Z",
+ "totale": {
+  "Bookmaker": {
+   "n": 39,
+   "ok": 22,
+   "logloss": 1,
+   "brier": 0.592
+  },
+  "Modello": {
+   "n": 39,
+   "ok": 22,
+   "logloss": 1.007,
+   "brier": 0.601
+  },
+  "Claude": {
+   "n": 39,
+   "ok": 21,
+   "logloss": 0.995,
+   "brier": 0.592
+  }
+ },
+ "giornate": {
+  "12": {
+   "Bookmaker": {
+    "n": 10,
+    "ok": 7,
+    "logloss": 0.77,
+    "brier": 0.442
+   },
+   "Modello": {
+    "n": 10,
+    "ok": 7,
+    "logloss": 0.799,
+    "brier": 0.458
+   },
+   "Claude": {
+    "n": 10,
+    "ok": 6,
+    "logloss": 0.806,
+    "brier": 0.454
+   }
+  },
+  "13": {
+   "Bookmaker": {
+    "n": 10,
+    "ok": 7,
+    "logloss": 0.765,
+    "brier": 0.432
+   },
+   "Modello": {
+    "n": 10,
+    "ok": 7,
+    "logloss": 0.829,
+    "brier": 0.482
+   },
+   "Claude": {
+    "n": 10,
+    "ok": 7,
+    "logloss": 0.871,
+    "brier": 0.504
+   }
+  },
+  "14": {
+   "Bookmaker": {
+    "n": 9,
+    "ok": 4,
+    "logloss": 1.235,
+    "brier": 0.738
+   },
+   "Modello": {
+    "n": 9,
+    "ok": 4,
+    "logloss": 1.2,
+    "brier": 0.723
+   },
+   "Claude": {
+    "n": 9,
+    "ok": 4,
+    "logloss": 1.131,
+    "brier": 0.691
+   }
+  },
+  "15": {
+   "Bookmaker": {
+    "n": 10,
+    "ok": 4,
+    "logloss": 1.254,
+    "brier": 0.769
+   },
+   "Modello": {
+    "n": 10,
+    "ok": 4,
+    "logloss": 1.221,
+    "brier": 0.752
+   },
+   "Claude": {
+    "n": 10,
+    "ok": 4,
+    "logloss": 1.187,
+    "brier": 0.73
+   }
+  }
+ }
+}

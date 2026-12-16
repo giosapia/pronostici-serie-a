@@ -147,6 +147,7 @@ tr.pos td:first-child { border-left: 3px solid var(--accent); }
     <button role="tab" id="tab-cal" aria-selected="false" data-tab="cal">Calendario</button>
     <button role="tab" id="tab-table" aria-selected="false" data-tab="table">Classifica</button>
     <button role="tab" id="tab-reg" aria-selected="false" data-tab="reg">Pronostici</button>
+    <button role="tab" id="tab-bet" aria-selected="false" data-tab="bet">Puntate</button>
     <button role="tab" id="tab-ops" aria-selected="false" data-tab="ops">Operatori</button>
     <button role="tab" id="tab-teams" aria-selected="false" data-tab="teams">Squadre</button>
   </nav>
@@ -309,6 +310,17 @@ tr.pos td:first-child { border-left: 3px solid var(--accent); }
     </div>
   </section>
 
+  <section id="p-bet" hidden>
+    <div class="card">
+      <h2>Puntate consigliate</h2>
+      <p class="note" style="margin-top:0">Indicazioni, non scommesse piazzate: la pagina non si collega a nessun sito. Il modello finora non ha battuto le quote dei bookmaker, quindi le puntate consigliate sono poche e piccole. Gioca solo se maggiorenne, su siti autorizzati ADM e con soldi che puoi permetterti di perdere.</p>
+      <div id="betL"></div>
+      <h2 style="margin-top:20px">Precisione a confronto</h2>
+      <p class="note" style="margin-top:0">Partite giocate con quote disponibili. Log-loss e Brier: più bassi sono, meglio è.</p>
+      <div class="scroll"><table id="cfT"></table></div>
+    </div>
+  </section>
+
   <section id="p-ops" hidden>
     <div class="card">
       <h2>Operatori</h2>
@@ -460,6 +472,8 @@ const FEEDJ = await getJ('data/quote.json');
 const PRONJ = await getJ('data/pronostici.json');
 const STORJ = (await getJ('data/storico-quote.json')) || {};
 const STATJ = await getJ('data/stato-aggiornamento.json');
+const CONSJ = await getJ('data/consigli.json');
+const CONFJ = await getJ('data/confronto.json');
 if (!DATA) { document.body.innerHTML = '<p style="padding:24px;font-family:sans-serif">Impossibile caricare data/dati.json.</p>'; throw new Error('no data'); }
 const played = DATA.risultati.map(r => ({ g: r[0], h: ix(r[1]), gh: r[2], ga: r[3], a: ix(r[4]) })).filter(r => r.h >= 0 && r.a >= 0);
 const fixtures = DATA.calendario.map(f => ({ g: f[0], h: ix(f[1]), a: ix(f[2]), when: f[3] })).filter(f => f.h >= 0 && f.a >= 0);
@@ -816,7 +830,7 @@ function renderCal() {
 
 function showTab(t) {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === t));
-  ['match', 'cal', 'table', 'reg', 'ops', 'teams'].forEach(k => $('p-' + k).hidden = k !== t);
+  ['match', 'cal', 'table', 'reg', 'bet', 'ops', 'teams'].forEach(k => $('p-' + k).hidden = k !== t);
   if (t === 'reg') renderWalk();
 }
 
@@ -859,6 +873,17 @@ function renderRegForm() {
   }).join('')).join('');
 }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+(function renderBet() {
+  const L = $('betL'), T = $('cfT');
+  if (CONSJ && CONSJ.consigli && CONSJ.consigli.length) {
+    L.innerHTML = CONSJ.consigli.map(c => `<p><b>${esc(c.partita)}</b>: punta ${c.puntata} € su ${esc(c.mercato)} da ${esc(c.operatore)} a quota ${c.quota}<br><span class="note">probabilità ${Math.round(c.prob * 100)}%, vantaggio stimato ${Math.round(c.vantaggio * 100)}%, bankroll ${CONSJ.bankroll} €</span></p>`).join('');
+  } else L.innerHTML = '<p class="note">Nessuna puntata consigliata per ora' + (CONSJ ? ` (aggiornato ${esc(new Date(CONSJ.aggiornato).toLocaleString('it-IT'))}).` : '.') + '</p>';
+  if (CONFJ && CONFJ.totale) {
+    const r = Object.entries(CONFJ.totale).map(([k, t]) => `<tr><td>${esc(k)}</td><td>${t.ok}/${t.n} (${Math.round(100 * t.ok / t.n)}%)</td><td>${t.logloss}</td><td>${t.brier}</td></tr>`).join('');
+    T.innerHTML = '<tr><th>Fonte</th><th>Esiti giusti</th><th>Log-loss</th><th>Brier</th></tr>' + r;
+  }
+})();
 
 function grade(r, res) {
   const gh = res.gh, ga = res.ga, tot = gh + ga, o = outc(gh, ga), m = r.mod, hasS = r.sh != null && r.sa != null;
