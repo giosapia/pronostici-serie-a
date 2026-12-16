@@ -26,7 +26,7 @@ for (const m of qd.partite) {
   }
   const when = new Date(m.inizio).toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
   if (top.edge >= 0.05 && top.stake >= 1) {
-    tr++; out.push({ partita: `${m.casa}-${m.trasf}`, inizio: m.inizio, mercato: top.nome, operatore: top.op, quota: top.q, puntata: Math.round(top.stake), prob: +top.p.toFixed(3), vantaggio: +top.edge.toFixed(3) }); console.log(`${m.casa}-${m.trasf} (${when}): punta ${top.stake.toFixed(0)} € su ${top.nome} da ${top.op} a quota ${top.q} (prob. ${(top.p * 100).toFixed(0)}%, vantaggio stimato ${(top.edge * 100).toFixed(0)}%)`);
+    tr++; out.push({ e: top.e, casa: m.casa, trasf: m.trasf, partita: `${m.casa}-${m.trasf}`, inizio: m.inizio, mercato: top.nome, operatore: top.op, quota: top.q, puntata: Math.round(top.stake), prob: +top.p.toFixed(3), vantaggio: +top.edge.toFixed(3) }); console.log(`${m.casa}-${m.trasf} (${when}): punta ${top.stake.toFixed(0)} € su ${top.nome} da ${top.op} a quota ${top.q} (prob. ${(top.p * 100).toFixed(0)}%, vantaggio stimato ${(top.edge * 100).toFixed(0)}%)`);
   } else console.log(`${m.casa}-${m.trasf} (${when}): nessuna puntata consigliata (miglior vantaggio ${(top.edge * 100).toFixed(1)}%: ${top.nome} da ${top.op} a ${top.q})`);
 }
 fs.writeFileSync('data/consigli.json', JSON.stringify({ aggiornato: new Date().toISOString(), bankroll: bank, consigli: out }, null, 1) + '\n');
