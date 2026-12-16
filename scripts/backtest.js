@@ -12,7 +12,7 @@ const M = [];
 for (const f of fs.readdirSync(dir).filter(f => /^I1_\d{4}\.csv$/.test(f)).sort()) for (const r of csv(path.join(dir, f))) if (r.FTHG !== '' && r.HomeTeam && +r.AvgH > 1) M.push({ s: f.slice(3, 7), h: r.HomeTeam, a: r.AwayTeam, gh: +r.FTHG, ga: +r.FTAG, ao: [+r.AvgH, +r.AvgD, +r.AvgA], mo: [+r.MaxH, +r.MaxD, +r.MaxA], ou: [+r['Avg>2.5'], +r['Avg<2.5']], mou: [+r['Max>2.5'], +r['Max<2.5']] });
 const names = [...new Set(M.flatMap(m => [m.h, m.a]))];
 function run(HE, sigma, half, extra) {
-  const T = build(src.replace('HOME_EXTRA = 0.15', 'HOME_EXTRA = ' + HE));
+  const T = build(src.replace(/HOME_EXTRA = [\d.]+;/, 'HOME_EXTRA = ' + HE + ';'));
   T.TEAMS.length = 0; names.forEach(n => T.TEAMS.push({ n, a: 1, d: 1, k: [] }));
   const ix = Object.fromEntries(names.map((n, k) => [n, k])), z = names.map(() => 0);
   const out = []; let f = null;
@@ -44,10 +44,10 @@ function rep(nome, out) {
   const f = v => v.toFixed(4);
   console.log(`${nome}: ${n} partite | log-loss mercato ${f(ll.b / n)}, modello ${f(ll.m / n)}, 50/50 ${f(ll.x / n)} | esiti giusti mercato ${(100 * ok.b / n).toFixed(1)}%, modello ${(100 * ok.m / n).toFixed(1)}% | O/U2.5 log-loss mercato ${f(ou.b / ou.n)}, modello ${f(ou.m / ou.n)} | ROI 50/50 su quota massima: ` + Object.entries(st).map(([t, s]) => `soglia ${t * 100}% ${s.n} puntate ${(100 * (s.ret - s.n) / s.n).toFixed(1)}%`).join('; '));
 }
-const base = run(0.15, 0.25, 80);
+const base = run(0, 0.25, 80);
 rep('TOTALE (modello attuale)', base);
 for (const s of [...new Set(base.map(o => o.m.s))]) rep('stagione ' + s, base.filter(o => o.m.s === s));
-rep('senza correzione casa', run(0, 0.25, 80));
+rep('con la vecchia correzione casa +0,15', run(0.15, 0.25, 80));
 if (process.argv[3] === 'scan') {
   for (const HE of [0, 0.05]) for (const sg of [0.15, 0.25, 0.4]) for (const hf of [40, 80, 160, 320]) {
     const o = run(HE, sg, hf); let ll = 0, lb = 0, lx = 0;

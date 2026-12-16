@@ -345,7 +345,7 @@ tr.pos td:first-child { border-left: 3px solid var(--accent); }
 
 
 <script type="module">
-let MU = Math.log(1.20), HOME = 0.20, HOME_EXTRA = 0.15; // HOME_EXTRA: correzione del 30/11/2026 (il modello sottostimava le vittorie in casa)
+let MU = Math.log(1.20), HOME = 0.20, HOME_EXTRA = 0; // HOME_EXTRA: la correzione di +0,15 del 30/11/2026 e' stata tolta il 16/12/2026: su 2509 partite (2018-2026) peggiorava il modello (log-loss 1,0144 contro 1,0061)
 const RHO = -0.06, MAXG = 9;
 
 // a = fattore d'attacco, d = fattore di debolezza difensiva (piu basso = difesa migliore). Valori iniziali stimati.

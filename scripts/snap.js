@@ -1,13 +1,13 @@
 // Uso: node scripts/snap.js   (dalla radice del repository)
 // Per ogni partita del calendario stampa la previsione del modello attuale (mod), quella del modello
-// senza la correzione del fattore campo del 30/11/2026 (mod0, solo per confronto) e i 4 punteggi più probabili.
+// con la vecchia correzione del fattore campo del 30/11/2026, tolta il 16/12/2026 (mod0, solo per confronto) e i 4 punteggi più probabili.
 const fs = require('fs');
 const html = fs.readFileSync('index.html', 'utf8');
 const data = JSON.parse(fs.readFileSync('data/dati.json', 'utf8'));
 const i = html.indexOf('let MU'), j = html.indexOf('const $ = id', i);
 const src = html.slice(i, j).replace(/if \(typeof module[\s\S]*$/, '');
 const build = s => new Function(s + '; return { TEAMS, setLeague, fit, predict };')();
-const NEW = build(src), OLD = build(src.replace('HOME_EXTRA = 0.15', 'HOME_EXTRA = 0'));
+const NEW = build(src), OLD = build(src.replace('HOME_EXTRA = 0;', 'HOME_EXTRA = 0.15;'));
 const r = (x, d) => +x.toFixed(d);
 function previsioni(M) {
   const { TEAMS, setLeague, fit, predict } = M;
